@@ -1,9 +1,6 @@
 from datetime import datetime, timezone
 from flask_sqlalchemy import SQLAlchemy
-<<<<<<< HEAD
 from sqlalchemy import text
-=======
->>>>>>> e8991c3d1dfe1170deb5d862847e9b64447e16e7
 
 db = SQLAlchemy()
 
@@ -34,21 +31,15 @@ class Match(db.Model):
     executive_summary = db.Column(db.Text, nullable=False, default="")
     executive_updated_by = db.Column(db.String(80), nullable=False, default="System Analyst")
     executive_updated_at = db.Column(db.DateTime, nullable=False, default=utcnow)
-<<<<<<< HEAD
     cricsheet_id = db.Column(db.String(40), unique=True, nullable=True)
     source = db.Column(db.String(16), nullable=False, default="seed")
-=======
->>>>>>> e8991c3d1dfe1170deb5d862847e9b64447e16e7
 
     decisions = db.relationship(
         "Decision", backref="match", lazy=True, cascade="all, delete-orphan"
     )
-<<<<<<< HEAD
     raw_deliveries = db.relationship(
         "Delivery", backref="match", lazy=True, cascade="all, delete-orphan"
     )
-=======
->>>>>>> e8991c3d1dfe1170deb5d862847e9b64447e16e7
 
     def to_summary_dict(self):
         decisions = self.decisions
@@ -336,7 +327,6 @@ class LearningAction(db.Model):
             "priority": self.priority,
             "status": self.status,
         }
-<<<<<<< HEAD
 
 
 class Player(db.Model):
@@ -427,5 +417,3 @@ def ensure_schema_columns(engine=None):
                     "ALTER TABLE matches ADD COLUMN source VARCHAR(16) NOT NULL DEFAULT 'seed'"
                 )
             )
-=======
->>>>>>> e8991c3d1dfe1170deb5d862847e9b64447e16e7

@@ -15,10 +15,7 @@ from models import (
     Match,
     SeasonMemoryPattern,
     db,
-<<<<<<< HEAD
     ensure_schema_columns,
-=======
->>>>>>> e8991c3d1dfe1170deb5d862847e9b64447e16e7
 )
 from seed import seed_database
 
@@ -36,10 +33,7 @@ db.init_app(app)
 def init_db():
     with app.app_context():
         db.create_all()
-<<<<<<< HEAD
         ensure_schema_columns(db.engine)
-=======
->>>>>>> e8991c3d1dfe1170deb5d862847e9b64447e16e7
         seed_database()
 
 
