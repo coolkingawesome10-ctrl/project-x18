@@ -1,0 +1,21 @@
+# Python / Backend
+backend/venv/
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/*.db
+
+# Data and model files (large or regenerated)
+backend/data/cricsheet/
+backend/engine/artifacts/*.pkl
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
